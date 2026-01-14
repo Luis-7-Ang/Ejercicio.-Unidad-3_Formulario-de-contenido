@@ -1,0 +1,219 @@
+INDEX:
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Contacto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div class="container">
+
+    <h1 id="titulo-formulario">Formulario de Contacto</h1>
+
+    <form id="contacto-form" novalidate>
+
+        <!-- Nombre -->
+        <label for="nombre">Nombre completo</label>
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Ingresa tu nombre completo"
+            required
+        >
+        <span class="error" id="error-nombre"></span>
+
+        <!-- Email -->
+        <label for="email">Correo electrónico</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="correo@ejemplo.com"
+            required
+        >
+        <span class="error" id="error-email"></span>
+
+        <!-- Teléfono -->
+        <label for="telefono">Teléfono</label>
+        <input
+            type="tel"
+            id="telefono"
+            placeholder="+52 123 456 7890"
+            pattern="[0-9+\s]{7,}"
+        >
+        <span class="error" id="error-telefono"></span>
+
+        <!-- Asunto -->
+        <label for="asunto">Asunto / Motivo</label>
+        <select id="asunto" required>
+            <option value="">Selecciona un asunto</option>
+            <option value="laboral">Oferta laboral</option>
+            <option value="colaboracion">Colaboración</option>
+            <option value="consulta">Consulta técnica</option>
+            <option value="otro">Otro</option>
+        </select>
+        <span class="error" id="error-asunto"></span>
+
+        <!-- Otro asunto -->
+        <div id="otro-asunto">
+            <label for="especificar">Especifica el motivo</label>
+            <input
+                type="text"
+                id="especificar"
+                placeholder="Describe el motivo"
+            >
+            <span class="error" id="error-especificar"></span>
+        </div>
+
+        <!-- Mensaje -->
+        <label for="mensaje">Mensaje</label>
+        <textarea
+            id="mensaje"
+            placeholder="Describe tu mensaje en detalle..."
+            required
+        ></textarea>
+        <span class="error" id="error-mensaje"></span>
+
+        <!-- Términos -->
+        <div class="terminos">
+            <input type="checkbox" id="terminos" required>
+            <label for="terminos">
+                Acepto la política de privacidad y términos de uso
+            </label>
+        </div>
+        <span class="error" id="error-terminos"></span>
+
+        <!-- Botones -->
+        <div class="botones">
+            <button type="submit">Enviar Mensaje</button>
+            <button type="reset" class="btn-limpiar">Limpiar formulario</button>
+        </div>
+
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+//////////////////////
+CSS:
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+}
+
+h1 {
+    text-align: center;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border: 2px solid #ccc;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ===== SELECTORES DE CLASE (3+) ===== */
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.botones {
+    display: flex;
+    gap: 10px;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 0.85em;
+    margin-bottom: 10px;
+}
+
+/* ===== SELECTORES DE ID (2+) ===== */
+#titulo-formulario {
+    margin-bottom: 20px;
+}
+
+#otro-asunto {
+    display: none;
+}
+
+/* ===== PSEUDOCLASES (2+) ===== */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+input:invalid, textarea:invalid, select:invalid {
+    border-color: #dc3545;
+}
+
+input:valid, textarea:valid, select:valid {
+    border-color: #28a745;
+}
+
+/* ===== PSEUDOELEMENTOS (2+) ===== */
+label::after {
+    content: " *";
+    color: red;
+}
+
+button::before {
+    content: "➤ ";
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .botones {
+        flex-direction: column;
+    }
+}
+////////////////////
+SCRIPT:
+const form = document.getElementById("contacto-form");
+const asunto = document.getElementById("asunto");
+const otroAsunto = document.getElementById("otro-asunto");
+
+asunto.addEventListener("change", () => {
+    otroAsunto.style.display = asunto.value === "otro" ? "block" : "none";
+});
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    validarCampo("nombre", "El nombre es obligatorio");
+    validarCampo("email", "Correo electrónico inválido");
+    validarCampo("mensaje", "El mensaje es obligatorio");
+    validarSelect("asunto", "Selecciona un asunto");
+
+    const terminos = document.getElementById("terminos");
+    document.getElementById("error-terminos").textContent =
+        terminos.checked ? "" : "Debes aceptar los términos";
+});
+
+function validarCampo(id, mensaje) {
+    const campo = document.getElementById(id);
+    const error = document.getElementById(`error-${id}`);
+    error.textContent = campo.checkValidity() ? "" : mensaje;
+}
+
+function validarSelect(id, mensaje) {
+    const campo = document.getElementById(id);
+    const error = document.getElementById(`error-${id}`);
+    error.textContent = campo.value ? "" : mensaje;
+}
